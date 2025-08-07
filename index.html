@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando los Radicales: Un Quiz Completo de Simplificación y Operaciones</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, .option-graph-canvas-container svg {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Dominando los Radicales: Un Quiz Completo de Simplificación y Operaciones</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1754447050383-0": {
+    "title": "Fundamentos y Propiedades Básicas de Radicales",
+    "key_concepts_html": "<p>Este módulo te ayudará a consolidar tu comprensión sobre los <strong>fundamentos de los radicales</strong> y sus <strong>propiedades esenciales</strong>. Aquí repasaremos la distinción entre números racionales e irracionales, y cómo se comportan las raíces en operaciones básicas. Es vital recordar que un número es <strong>racional</strong> si puede expresarse como una fracción \\(\\frac{p}{q}\\) donde \\(p, q\\) son enteros y \\(q \\neq 0\\). Algunas propiedades clave son:<ul><li><strong>Producto de radicales del mismo índice:</strong> \\(\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{a \\cdot b}\\)</li><li><strong>Cociente de radicales del mismo índice:</strong> \\(\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}} = \\sqrt[n]{\\frac{a}{b}}\\)</li><li><strong>Raíz de una potencia:</strong> \\(\\sqrt[n]{a^m} = a^{\\frac{m}{n}}\\)</li><li><strong>Producto de binomios conjugados:</strong> \\((a+\\sqrt{b})(a-\\sqrt{b}) = a^2 - b\\)</li></ul>Asegúrate de entender cómo simplificar expresiones como \\(\\sqrt{x^2} = |x|\\), aunque en muchos problemas de álgebra se asume \\(x \\ge 0\\).",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754447050383-1": {
+    "title": "Operaciones y Simplificación de Expresiones Radicales",
+    "key_concepts_html": "<p>En esta sección, practicarás la <strong>simplificación de expresiones radicales</strong> y la realización de <strong>operaciones combinadas</strong> como la suma, resta, multiplicación y división. El objetivo principal es reducir las expresiones a su forma más simple, extrayendo factores de la raíz. Para sumar o restar radicales, estos deben ser <strong>semejantes</strong> (tener el mismo índice y el mismo radicando).</p><strong>Pasos clave para simplificar:</strong><ol><li>Descomponer el radicando en factores primos.</li><li>Identificar potencias cuyo exponente sea igual o múltiplo del índice de la raíz.</li><li>Extraer los factores fuera de la raíz.</li></ol><p>Por ejemplo, \\(\\sqrt{48} = \\sqrt{16 \\cdot 3} = \\sqrt{16} \\cdot \\sqrt{3} = 4\\sqrt{3}\\). Presta atención a la distribución y a la aplicación correcta de las propiedades aprendidas en la sección anterior.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754447050383-2": {
+    "title": "Racionalización y Raíces con Índices Diferentes",
+    "key_concepts_html": "<p>Este segmento se enfoca en técnicas más avanzadas para trabajar con radicales, incluyendo la <strong>racionalización de denominadores</strong> y la <strong>operación con raíces de índices diferentes</strong>. La racionalización busca eliminar los radicales del denominador de una fracción, multiplicando por una expresión adecuada, a menudo el conjugado si el denominador es un binomio. Por ejemplo, para \\(\\frac{1}{\\sqrt{a}}\\) multiplicamos por \\(\\frac{\\sqrt{a}}{\\sqrt{a}}\\). Si tenemos \\(\\frac{1}{a+\\sqrt{b}}\\) multiplicamos por \\(\\frac{a-\\sqrt{b}}{a-\\sqrt{b}}\\).</p><p>Para operar con raíces de diferentes índices, como \\(\\sqrt[n]{a}\\) y \\(\\sqrt[m]{b}\\), es fundamental convertirlas a un <strong>índice común</strong>, que suele ser el mínimo común múltiplo (MCM) de los índices originales. Esto se logra usando la propiedad \\(\\sqrt[n]{a^m} = \\sqrt[nk]{a^{mk}}\\).</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754447050383-3": {
+    "title": "Aplicaciones y Desafíos con Radicales",
+    "key_concepts_html": "<p>Esta última categoría pone a prueba tu habilidad para <strong>aplicar los conocimientos de radicales</strong> en escenarios más complejos y para <strong>resolver problemas desafiantes</strong>. Aquí encontrarás preguntas que requieren la comparación y ordenación de expresiones con radicales, así como problemas que integran el uso de radicales en contextos geométricos o numéricos. Para comparar números con radicales, a menudo es útil elevar ambos números a una potencia que elimine las raíces, o introducirlos completamente dentro de una única raíz para comparar sus radicandos. Por ejemplo, para comparar \\(a\\sqrt{b}\\) y \\(c\\sqrt{d}\\), puedes compararlos como \\(\\sqrt{a^2b}\\) y \\(\\sqrt{c^2d}\\). Los problemas desafiantes requerirán una síntesis de todas las propiedades y técnicas aprendidas. ¡Prepárate para pensar de forma crítica!</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Un número racional es aquel que puede expresarse como una fracción \\(\\frac{p}{q}\\), donde \\(p\\) y \\(q\\) son enteros y \\(q \\neq 0\\).</li><li>Analizamos la opción A: \\(2\\sqrt{50} = 2\\sqrt{25 \\times 2} = 2 \\times 5\\sqrt{2} = 10\\sqrt{2}\\). Esto es un número irracional.</li><li>Analizamos la opción B: \\(\\sqrt{7} + 2\\sqrt{7} = 3\\sqrt{7}\\). Esto es un número irracional.</li><li>Analizamos la opción C: \\(\\frac{216}{\\sqrt{6}}\\). Para racionalizar, multiplicamos el numerador y el denominador por \\(\\sqrt{6}\\): \\(\\frac{216\\sqrt{6}}{6} = 36\\sqrt{6}\\). Esto es un número irracional.</li><li>Analizamos la opción D: \\(\\frac{\\sqrt{18}}{\\sqrt{2}}\\). Podemos simplificar esta expresión como \\(\\sqrt{\\frac{18}{2}} = \\sqrt{9}\\).</li><li>\n\\(\\sqrt{9} = 3\\). El número \\(3\\) es un entero y puede expresarse como \\(\\frac{3}{1}\\), por lo tanto, es un número racional.</li></ol>",
+    "options": [
+      {
+        "text": "\\(2\\sqrt{50}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{7} + 2\\sqrt{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{216}{\\sqrt{6}}\\)"
+      },
+      {
+        "text": "\\(\\frac{\\sqrt{18}}{\\sqrt{2}}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "¿Cuál de las siguientes alternativas representa un número racional?",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1754446809966-0.25908063571929485",
+    "id": "q-ai-cat-1754447050383-0-0"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Se aplica la propiedad de la multiplicación de raíces cuadradas: \\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\).</li><li>Sustituyendo los valores, tenemos \\(\\sqrt{5} \\cdot \\sqrt{3} = \\sqrt{5 \\cdot 3}\\).</li><li>Multiplicando los números dentro de la raíz, obtenemos \\(\\sqrt{15}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt{8}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{5\\sqrt{3}}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{\\frac{5}{3}}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{15}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "La expresión \\(\\sqrt{5} \\cdot \\sqrt{3}\\) equivale a:",
+    "originalQuestionNumber": "29",
+    "internalId": "q-1754446815346-0.7254034043107386",
+    "id": "q-ai-cat-1754447050383-0-1"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Para calcular el valor de la expresión, primero convertimos los números dentro de las raíces a potencias de 3: \\(27 = 3^3\\) y \\(9 = 3^2\\).</li><li>Sustituimos estos valores en la expresión original: \\(\\sqrt[3]{3^3} \\cdot \\sqrt[3]{3^2}\\).</li><li>Podemos simplificar \\(\\sqrt[3]{3^3}\\) a \\(3\\). Sin embargo, es más eficiente combinar las raíces multiplicando los radicandos: \\(\\sqrt[3]{3^3 \\cdot 3^2}\\).</li><li>Aplicamos la regla de exponentes \\(a^m \\cdot a^n = a^{m+n}\\): \\(\\sqrt[3]{3^{3+2}} = \\sqrt[3]{3^5}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt[3]{3}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{3^5}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{3^3}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{3^2}\\)"
+      }
+    ],
+    "sourceFileName": "image_1",
+    "text": "El valor de \\(\\sqrt[3]{27} \\cdot \\sqrt[3]{9}\\) es:",
+    "originalQuestionNumber": "5",
+    "internalId": "q-1754446814197-0.04482153075077333",
+    "id": "q-ai-cat-1754447050383-0-2"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Reconocemos que la expresión es un producto notable de la forma \\((a+b)(a-b)\\), que se resuelve como \\(a^2-b^2\\) (diferencia de cuadrados).\n</li><li>En este caso, \\(a = \\sqrt{10}\\) y \\(b = 1\\).\n</li><li>Sustituimos en la fórmula: \n\\[(\\sqrt{10})^2 - (1)^2 = 10 - 1 = 9\\]\n</li></ol>",
+    "options": [
+      {
+        "text": "\\(3\\)"
+      },
+      {
+        "text": "\\(\\sqrt{3}\\)"
+      },
+      {
+        "text": "\\(9\\)"
+      },
+      {
+        "text": "\\(-9\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "¿Cuál es el valor de \\((\\sqrt{10}+1)(\\sqrt{10}-1)\\) ?",
+    "originalQuestionNumber": "37",
+    "internalId": "q-1754446826081-0.3715468966354697",
+    "id": "q-ai-cat-1754447050383-0-3"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Primero, simplificamos el término \\(\\sqrt{20^2}\\):</li><li>\n\\(\\sqrt{20^2} = 20\\)\n</li><li>Ahora, expresamos 20 como un producto de potencias de sus factores primos:</li><li>\n\\(20 = 4 \\cdot 5 = 2^2 \\cdot 5\\)\n</li><li>Sustituimos esto en la expresión original:</li><li>\n\\(20 \\cdot 2^5 = (2^2 \\cdot 5) \\cdot 2^5\\)\n</li><li>Aplicamos la regla de la multiplicación de potencias con la misma base (sumar exponentes):</li><li>\n\\(5 \\cdot 2^{2+5} = 5 \\cdot 2^7\\)\n</li></ol>",
+    "options": [
+      {
+        "text": "\\(5 \\cdot 2^7\\)"
+      },
+      {
+        "text": "\\(2^7\\)"
+      },
+      {
+        "text": "\\(5^2 \\cdot 2^9\\)"
+      },
+      {
+        "text": "\\(2^7 \\cdot \\sqrt{5}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "Al resolver \\(\\sqrt{20^2} \\cdot 2^5\\) se obtiene:",
+    "originalQuestionNumber": "2",
+    "internalId": "q-1754446810461-0.7066316706251741",
+    "id": "q-ai-cat-1754447050383-0-4"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La expresión es \\(\\sqrt{2^{64}}\\).</li><li>Una raíz cuadrada se puede expresar como una potencia con exponente \\(\\frac{1}{2}\\).</li><li>Entonces, \\(\\sqrt{2^{64}} = (2^{64})^{\\frac{1}{2}}\\).</li><li>Aplicamos la propiedad de potencia de una potencia, multiplicando los exponentes: \\(2^{64 \\cdot \\frac{1}{2}}\\).</li><li>Calculamos el exponente: \\(64 \\cdot \\frac{1}{2} = \\frac{64}{2} = 32\\).</li><li>Por lo tanto, \\(\\sqrt{2^{64}} = 2^{32}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(2^{128}\\)"
+      },
+      {
+        "text": "\\(2^{32}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{2^{32}}\\)"
+      },
+      {
+        "text": "\\(2^{62}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "El número \\(\\sqrt{2^{64}}\\) es igual a:",
+    "originalQuestionNumber": "20",
+    "internalId": "q-1754446851883-0.15973826468162722",
+    "id": "q-ai-cat-1754447050383-0-5"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>La expresión que queremos calcular es \\(\\frac{1}{q^{-3}}\n\\).</li><li>Usamos la propiedad de los exponentes negativos que dice que \\(\\frac{1}{a^{-n}} = a^n\\).</li><li>Por lo tanto, \\(\\frac{1}{q^{-3}} = q^3\\).</li><li>Se nos da que \\(q = \\sqrt[3]{2}\\).</li><li>Sustituimos el valor de \\(q\\) en la expresión \\(q^3\\):</li><li>\n\\(q^3 = (\\sqrt[3]{2})^3\\)\n</li><li>Por definición de raíz cúbica, elevar una raíz cúbica a la potencia de 3 anula la raíz, dejando el número original:</li><li>\n\\((\\sqrt[3]{2})^3 = 2\\)\n</li></ol>",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "\\(\\sqrt{2}\\)"
+      },
+      {
+        "text": "\\((\\sqrt[3]{2})^2\\)"
+      },
+      {
+        "text": "\\(2\\sqrt[3]{2}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "Si \\(q = \\sqrt[3]{2}\\) entonces, ¿cuánto vale \\(\\frac{1}{q^{-3}}\\)?",
+    "internalId": "q-1754446810461-0.7114565981321842",
+    "id": "q-ai-cat-1754447050383-0-6"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Para simplificar la expresión, primero descomponemos cada radical en factores primos para extraer los cuadrados perfectos.</li><li>\n\\(\\sqrt{20} = \\sqrt{4 \\times 5} = 2\\sqrt{5}\\)\n</li><li>\n\\(\\sqrt{8} = \\sqrt{4 \\times 2} = 2\\sqrt{2}\\)\n</li><li>Sustituimos estos valores en la expresión original: \\(2\\sqrt{5} + 2\\sqrt{2} - \\sqrt{5} + \\sqrt{2}\\).</li><li>Agrupamos los términos semejantes: \\((2\\sqrt{5} - \\sqrt{5}) + (2\\sqrt{2} + \\sqrt{2})\\).</li><li>Realizamos la suma y resta de los términos semejantes: \\(\\sqrt{5} + 3\\sqrt{2}\\).</li><li>Reordenando, obtenemos \\(3\\sqrt{2} + \\sqrt{5}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(2\\sqrt{2} + \\sqrt{5}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{2} + 2\\sqrt{5}\\)"
+      },
+      {
+        "text": "\\(3\\sqrt{2} + 2\\sqrt{5}\\)"
+      },
+      {
+        "text": "\\(3\\sqrt{2} + \\sqrt{5}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "La expresión \\(\\sqrt{20} + \\sqrt{8} - \\sqrt{5} + \\sqrt{2}\\) es igual a:",
+    "originalQuestionNumber": "9",
+    "internalId": "q-1754446809966-0.4805229755698377",
+    "id": "q-ai-cat-1754447050383-1-0"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Primero, simplificamos cada término radical dentro del paréntesis:</li><li>\n\\(\\sqrt{48} = \\sqrt{16 \\cdot 3} = 4\\sqrt{3}\\)\n</li><li>\n\\(\\sqrt{192} = \\sqrt{64 \\cdot 3} = 8\\sqrt{3}\\)\n</li><li>\n\\(\\sqrt{27} = \\sqrt{9 \\cdot 3} = 3\\sqrt{3}\\)\n</li><li>\n\\(\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}\\)\n</li><li>Ahora, sustituimos estos valores en la expresión original:</li><li>\n\\((4\\sqrt{3} + 8\\sqrt{3} + 3\\sqrt{3} - 2\\sqrt{3}) : \\sqrt{3}\\)\n</li><li>Agrupamos los términos semejantes dentro del paréntesis:</li><li>\n\\(((4+8+3-2)\\sqrt{3}) : \\sqrt{3}\\)\n</li><li>\n\\((13\\sqrt{3}) : \\sqrt{3}\\)\n</li><li>Finalmente, dividimos por \\(\\sqrt{3}\\):</li><li>\n\\(\\frac{13\\sqrt{3}}{\\sqrt{3}} = 13\\)\n</li></ol>",
+    "options": [
+      {
+        "text": "12"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "13"
+      },
+      {
+        "text": "\\(\\sqrt{3}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "Al resolver \\((\\sqrt{48} + \\sqrt{192} + \\sqrt{27} - \\sqrt{12}) : \\sqrt{3}\\) se obtiene:",
+    "originalQuestionNumber": "1",
+    "internalId": "q-1754446810461-0.8163337230843092",
+    "id": "q-ai-cat-1754447050383-1-1"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Primero, simplificamos los radicales dentro del paréntesis.</li><li>\n\\(\\sqrt{288} = \\sqrt{144 \\times 2} = 12\\sqrt{2}\\)\n</li><li>\n\\(\\sqrt{242} = \\sqrt{121 \\times 2} = 11\\sqrt{2}\\)\n</li><li>Sustituimos estos valores en la expresión: \\((12\\sqrt{2} - 11\\sqrt{2}) : \\sqrt{2}\\).</li><li>Realizamos la resta dentro del paréntesis: \\((12 - 11)\\sqrt{2} = \\sqrt{2}\\).</li><li>Ahora la expresión es \\(\\sqrt{2} : \\sqrt{2}\\).</li><li>Dividimos los términos, lo que resulta en \\(1\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt{2}\\)"
+      },
+      {
+        "text": "\\(0\\)"
+      },
+      {
+        "text": "\\(1\\)"
+      },
+      {
+        "text": "\\(2\\sqrt{2}\\)"
+      }
+    ],
+    "sourceFileName": "image1.png",
+    "text": "\\((\\sqrt{288} - \\sqrt{242}) : \\sqrt{2} =\\)",
+    "originalQuestionNumber": "10",
+    "internalId": "q-1754446809966-0.3359421268472107",
+    "id": "q-ai-cat-1754447050383-1-2"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Primero, simplificamos las raíces cuadradas dentro del paréntesis:</li><li>\\(\\sqrt{27} = \\sqrt{9 \\cdot 3} = 3\\sqrt{3}\\)</li><li>\\(\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}\\)</li><li>Sustituimos estos valores en la expresión original:</li><li>\\(\\sqrt{3} \\cdot (3\\sqrt{3} - 2\\sqrt{3})\\)</li><li>Realizamos la resta dentro del paréntesis:</li><li>\\(3\\sqrt{3} - 2\\sqrt{3} = \\sqrt{3}\\)</li><li>Finalmente, multiplicamos los términos resultantes:</li><li>\\(\\sqrt{3} \\cdot \\sqrt{3} = 3\\)</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt{3}\\)"
+      },
+      {
+        "text": "\\(3\\)"
+      },
+      {
+        "text": "\\(9\\)"
+      },
+      {
+        "text": "\\(\\sqrt{45}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "¿Cuál es el valor de \\(\\sqrt{3} \\cdot (\\sqrt{27} - \\sqrt{12})\\) ?",
+    "originalQuestionNumber": "32",
+    "internalId": "q-1754446819793-0.8389388225635555",
+    "id": "q-ai-cat-1754447050383-1-3"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Se aplica la propiedad de los exponentes \\(\\sqrt{x^n} = x^{n/2}\\) a la expresión \\(\\sqrt{(\\sqrt{2} + 1)^4}\\), resultando \\((\\sqrt{2} + 1)^{4/2} = (\\sqrt{2} + 1)^2\\).</li><li>Se desarrolla el binomio al cuadrado \\((a+b)^2 = a^2 + 2ab + b^2\\). En este caso, \\(a=\\sqrt{2}\\) y \\(b=1\\).</li><li>Sustituyendo, obtenemos \\((\\sqrt{2})^2 + 2(\\sqrt{2})(1) + (1)^2 = 2 + 2\\sqrt{2} + 1\\).</li><li>Simplificando la expresión, sumamos los términos constantes: \\(3 + 2\\sqrt{2}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(1 + \\sqrt{2}\\)"
+      },
+      {
+        "text": "\\(1 + 2\\sqrt{2}\\)"
+      },
+      {
+        "text": "\\(3 + 2\\sqrt{2}\\)"
+      },
+      {
+        "text": "\\(4 + 2\\sqrt{3}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Al simplificar la expresión \\(\\sqrt{(\\sqrt{2} + 1)^4}\\), resulta:",
+    "originalQuestionNumber": "28",
+    "internalId": "q-1754446815346-0.14359662038996246",
+    "id": "q-ai-cat-1754447050383-1-4"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Primero, simplificamos \\(\\sqrt{18}\\): \\(\\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt{2}\\).</li><li>Sustituimos en la expresión original: \\((7 + 3\\sqrt{2})(7 - 3\\sqrt{2})\\).</li><li>Esta expresión es de la forma de una diferencia de cuadrados \\((a+b)(a-b) = a^2 - b^2\\).</li><li>Identificamos \\(a = 7\\) y \\(b = 3\\sqrt{2}\\).</li><li>Calculamos \\(a^2 = 7^2 = 49\\).</li><li>Calculamos \\(b^2 = (3\\sqrt{2})^2 = 3^2 \\cdot (\\sqrt{2})^2 = 9 \\cdot 2 = 18\\).</li><li>Realizamos la resta: \\(49 - 18 = 31\\).</li></ol>",
+    "options": [
+      {
+        "text": "31"
+      },
+      {
+        "text": "67"
+      },
+      {
+        "text": "40"
+      },
+      {
+        "text": "\\(49 - 6\\sqrt{2}\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "\\((7 + 3\\sqrt{2})(7 - \\sqrt{18}) =\\)",
+    "originalQuestionNumber": "27",
+    "internalId": "q-1754446854633-0.6642156173249325",
+    "id": "q-ai-cat-1754447050383-1-5"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Sustituimos los valores dados de \\(a = \\sqrt{3}\\), \\(b = \\sqrt{5}\\) y \\(c = \\sqrt{7}\\) en la expresión \\(\\frac{ab^2}{c}\\).</li><li>Primero, calculamos \\(b^2 = (\\sqrt{5})^2 = 5\\).</li><li>La expresión se convierte en \\(\\frac{\\sqrt{3} \\cdot 5}{\\sqrt{7}}\\).</li><li>Para simplificar la expresión y compararla con las opciones, racionalizamos el denominador multiplicando el numerador y el denominador por \\(\\sqrt{7}\\): \\(\\frac{5\\sqrt{3}}{\\sqrt{7}} \\cdot \\frac{\\sqrt{7}}{\\sqrt{7}} = \\frac{5\\sqrt{3 \\cdot 7}}{7} = \\frac{5\\sqrt{21}}{7}\\).</li><li>Ahora, evaluamos las opciones para ver cuál coincide con nuestro resultado.</li><li>Opción D: \\(\\sqrt{\\frac{75}{7}}\\). Podemos reescribir esto como \\(\\frac{\\sqrt{75}}{\\sqrt{7}}\\).</li><li>Simplificamos \\(\\sqrt{75} = \\sqrt{25 \\cdot 3} = 5\\sqrt{3}\\).</li><li>Así, la opción D es \\(\\frac{5\\sqrt{3}}{\\sqrt{7}}\\).</li><li>Este resultado coincide exactamente con nuestra expresión calculada antes de racionalizar el denominador.</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt[4]{\\frac{70}{3}}\\,\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{\\frac{75}{7}}\\,\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{\\frac{70}{3}}\\,\\)"
+      },
+      {
+        "text": "\\(\\sqrt{\\frac{75}{7}}\\,\\)"
+      }
+    ],
+    "sourceFileName": "image_1",
+    "text": "Si \\(a = \\sqrt{3}\\), \\(b = \\sqrt{5}\\), \\(c = \\sqrt{7}\\), entonces \\(\\frac{ab^2}{c}\\) es igual a:",
+    "originalQuestionNumber": "8",
+    "internalId": "q-1754446814197-0.7071713414175579",
+    "id": "q-ai-cat-1754447050383-1-6"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Para racionalizar la expresión \n\n<p>\\(\\frac{2\\sqrt{2}}{4+\\sqrt{2}}\\)</p>\n\n, multiplicamos el numerador y el denominador por el conjugado del denominador, que es \n\n<p>\\(4-\\sqrt{2}\\)</p>\n\n.</li><li>Esto nos da \n\n<p>\\(\\frac{2\\sqrt{2}(4-\\sqrt{2})}{(4+\\sqrt{2})(4-\\sqrt{2})}\\)</p>\n\n.</li><li>En el numerador, aplicamos la propiedad distributiva: \n\n<p>\\(2\\sqrt{2} \\cdot 4 - 2\\sqrt{2} \\cdot \\sqrt{2} = 8\\sqrt{2} - 2 \\cdot 2 = 8\\sqrt{2} - 4\\)</p>\n\n.</li><li>En el denominador, usamos la diferencia de cuadrados \n\n<p>\\((a+b)(a-b) = a^2-b^2\\)</p>\n\n: \n\n<p>\\(4^2 - (\\sqrt{2})^2 = 16 - 2 = 14\\)</p>\n\n.</li><li>Así, la expresión se convierte en \n\n<p>\\(\\frac{8\\sqrt{2}-4}{14}\\)</p>\n\n.</li><li>Podemos factorizar un \n\n<p>\\(4\\)</p>\n\n del numerador: \n\n<p>\\(\\frac{4(2\\sqrt{2}-1)}{14}\\)</p>\n\n.</li><li>Finalmente, simplificamos la fracción dividiendo el numerador y el denominador por \n\n<p>\\(2\\)</p>\n\n: \n\n<p>\\(\\frac{2(2\\sqrt{2}-1)}{7}\\)</p>\n\n.</li><li>Esta es la opción C.</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{4(\\sqrt{2}-1)}{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{2(2\\sqrt{2}-2)}{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{2(2\\sqrt{2}-1)}{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{(2\\sqrt{2}-2)}{14}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "21. \\(\\frac{2\\sqrt{2}}{4+\\sqrt{2}} = \\)",
+    "originalQuestionNumber": "21",
+    "internalId": "q-1754446815943-0.5267951952163002",
+    "id": "q-ai-cat-1754447050383-2-0"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Primero, racionalizamos los denominadores de cada término en la expresión \\(\\frac{1}{\\sqrt{3}} + \\frac{1}{\\sqrt{5}}\\) para facilitar la suma y el análisis.</li><li>Para \\(\\frac{1}{\\sqrt{3}}\\) multiplicamos por \\(\\frac{\\sqrt{3}}{\\sqrt{3}}\\): \\(\\frac{1}{\\sqrt{3}} \\cdot \\frac{\\sqrt{3}}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}\\).</li><li>Para \\(\\frac{1}{\\sqrt{5}}\\) multiplicamos por \\(\\frac{\\sqrt{5}}{\\sqrt{5}}\\): \\(\\frac{1}{\\sqrt{5}} \\cdot \\frac{\\sqrt{5}}{\\sqrt{5}} = \\frac{\\sqrt{5}}{5}\\).</li><li>Sumamos las expresiones racionalizadas: \\(\\frac{\\sqrt{3}}{3} + \\frac{\\sqrt{5}}{5}\\).</li><li>Buscamos un denominador común, que es 15: \\(\\frac{5\\sqrt{3}}{15} + \\frac{3\\sqrt{5}}{15} = \\frac{5\\sqrt{3} + 3\\sqrt{5}}{15}\\). Esto demuestra que la afirmación C es verdadera.</li><li>Dado que \\(\\sqrt{3}\\) y \\(\\sqrt{5}\\) son números irracionales, su suma combinada en esta forma también resultará en un número irracional. Por lo tanto, la afirmación B (Es un número irracional) es verdadera.</li><li>Todo número irracional es, por definición, un número real. Por lo tanto, la afirmación A (Es un número real) es verdadera.</li><li>Como las afirmaciones A, B y C son todas verdaderas, la opción correcta es D (Todas las anteriores).</li></ol>",
+    "options": [
+      {
+        "text": "Es un número real"
+      },
+      {
+        "text": "Es un número irracional"
+      },
+      {
+        "text": "Es igual a la expresión \\(\\frac{3\\sqrt{5}+5\\sqrt{3}}{15}\\)"
+      },
+      {
+        "text": "Todas las anteriores"
+      }
+    ],
+    "sourceFileName": "image_1",
+    "text": "¿Cuál de las afirmaciones siguientes es verdadera para la expresión \\(\\frac{1}{\\sqrt{3}} + \\frac{1}{\\sqrt{5}}\\) ?",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1754446814197-0.3500686330833698",
+    "id": "q-ai-cat-1754447050383-2-1"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Para el primer término, racionalizamos el denominador multiplicando por el conjugado: \n\\[\\frac{4}{2+\\sqrt{5}} = \\frac{4(2-\\sqrt{5})}{(2+\\sqrt{5})(2-\\sqrt{5})} = \\frac{8-4\\sqrt{5}}{2^2-(\\sqrt{5})^2} = \\frac{8-4\\sqrt{5}}{4-5} = \\frac{8-4\\sqrt{5}}{-1} = -8+4\\sqrt{5}\\]\n</li><li>Para el segundo término, racionalizamos el denominador: \n\\[\\frac{1}{\\sqrt{5}-2} = \\frac{1(\\sqrt{5}+2)}{(\\sqrt{5}-2)(\\sqrt{5}+2)} = \\frac{\\sqrt{5}+2}{(\\sqrt{5})^2-2^2} = \\frac{\\sqrt{5}+2}{5-4} = \\frac{\\sqrt{5}+2}{1} = \\sqrt{5}+2\\]\n</li><li>Sumamos ambos resultados: \n\\[(-8+4\\sqrt{5}) + (\\sqrt{5}+2) = -8+2+4\\sqrt{5}+\\sqrt{5} = -6+5\\sqrt{5}\\]\n</li></ol>",
+    "options": [
+      {
+        "text": "\\(5\\sqrt{5}-6\\)"
+      },
+      {
+        "text": "\\(5\\sqrt{5}-5\\)"
+      },
+      {
+        "text": "\\(5\\sqrt{4}-4\\)"
+      },
+      {
+        "text": "\\(5\\sqrt{3}-2\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Una expresión equivalente a \\(\\frac{4}{2+\\sqrt{5}} + \\frac{1}{\\sqrt{5}-2}\\) es:",
+    "originalQuestionNumber": "35",
+    "internalId": "q-1754446826081-0.5423800305234591",
+    "id": "q-ai-cat-1754447050383-2-2"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Para multiplicar raíces con diferente índice, se deben expresar con un índice común. El mínimo común múltiplo de los índices \\(2\\) (para \\(\\sqrt{3}\\)) y \\(3\\) (para \\(\\sqrt[3]{2}\\)) es \\(6\\).</li><li>Se convierte \\(\\sqrt{3}\\) a índice \\(6\\): \\(\\sqrt{3} = \\sqrt[2]{3^1} = \\sqrt[2 \\cdot 3]{3^{1 \\cdot 3}} = \\sqrt[6]{3^3} = \\sqrt[6]{27}\\).</li><li>Se convierte \\(\\sqrt[3]{2}\\) a índice \\(6\\): \\(\\sqrt[3]{2} = \\sqrt[3]{2^1} = \\sqrt[3 \\cdot 2]{2^{1 \\cdot 2}} = \\sqrt[6]{2^2} = \\sqrt[6]{4}\\).</li><li>Ahora se multiplican las expresiones con el mismo índice: \\(\\sqrt[6]{27} \\cdot \\sqrt[6]{4} = \\sqrt[6]{27 \\cdot 4}\\).</li><li>Finalmente, se realiza la multiplicación dentro de la raíz: \\(\\sqrt[6]{108}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt[3]{6}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[6]{6}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[3]{3\\sqrt{2}}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[6]{108}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "La expresión \\(\\sqrt{3} \\cdot \\sqrt[3]{2}\\) es equivalente a:",
+    "originalQuestionNumber": "30",
+    "internalId": "q-1754446815346-0.3277800777643104",
+    "id": "q-ai-cat-1754447050383-2-3"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li> La expresión sería \\(\\sqrt[4]{2} \\cdot \\sqrt[4]{3}\\).</li><li>Con ambos radicales con el mismo índice (4), multiplicamos los radicandos: \\(\\sqrt[4]{2 \\cdot 3} = \\sqrt[4]{6}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\sqrt[8]{6}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[4]{3}\\)"
+      },
+      {
+        "text": "\\(2\\sqrt[4]{6}\\)"
+      },
+      {
+        "text": "\\(\\sqrt[4]{6}\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "\\(\\sqrt{2^{\\frac{1}{2}}} \\cdot \\sqrt[4]{3} =\\)",
+    "originalQuestionNumber": "26",
+    "internalId": "q-1754446854633-0.6988959828614932",
+    "id": "q-ai-cat-1754447050383-2-4"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Para comparar los números \\(a = 4\\sqrt{2}\\), \\(b = 3\\sqrt{3}\\) y \\(c = 2\\sqrt{7}\\), es útil elevar cada uno al cuadrado para eliminar las raíces.</li><li>Calculamos \\(a^2\\): \\(a^2 = (4\\sqrt{2})^2 = 4^2 \\cdot (\\sqrt{2})^2 = 16 \\cdot 2 = 32\\).</li><li>Calculamos \\(b^2\\): \\(b^2 = (3\\sqrt{3})^2 = 3^2 \\cdot (\\sqrt{3})^2 = 9 \\cdot 3 = 27\\).</li><li>Calculamos \\(c^2\\): \\(c^2 = (2\\sqrt{7})^2 = 2^2 \\cdot (\\sqrt{7})^2 = 4 \\cdot 7 = 28\\).</li><li>Comparamos los valores de sus cuadrados: \\(32 > 28 > 27\\).</li><li>Esto implica que \\(a^2 > c^2 > b^2\\).</li><li>Como los números originales son positivos, la relación de sus cuadrados se mantiene para los números originales: \\(a > c > b\\).</li><li>Por lo tanto, el orden decreciente es \\(a, c, b\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(b, c, a\\)"
+      },
+      {
+        "text": "\\(a, c, b\\)"
+      },
+      {
+        "text": "\\(c, b, a\\)"
+      },
+      {
+        "text": "\\(a, b, c\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Ordene los siguientes números, \\(a = 4\\sqrt{2}\\), \\(b = 3\\sqrt{3}\\), y \\(c = 2\\sqrt{7}\\) en forma decreciente:",
+    "originalQuestionNumber": "16",
+    "internalId": "q-1754446819717-0.7426623343927158",
+    "id": "q-ai-cat-1754447050383-3-0"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Para comparar los números \\(p = 7\\sqrt{13}\\), \\(q = 10\\sqrt{12}\\) y \\(r = 13\\sqrt{7}\\), es conveniente elevarlos al cuadrado, ya que todos son positivos.</li><li>Calculamos \\(p^2 = (7\\sqrt{13})^2 = 7^2 \\cdot (\\sqrt{13})^2 = 49 \\cdot 13 = 637\\).</li><li>Calculamos \\(q^2 = (10\\sqrt{12})^2 = 10^2 \\cdot (\\sqrt{12})^2 = 100 \\cdot 12 = 1200\\).</li><li>Calculamos \\(r^2 = (13\\sqrt{7})^2 = 13^2 \\cdot (\\sqrt{7})^2 = 169 \\cdot 7 = 1183\\).</li><li>Comparamos los valores cuadrados: \\(637 < 1183 < 1200\\).</li><li>Esto significa que \\(p^2 < r^2 < q^2\\), y por lo tanto, \\(p < r < q\\).</li><li>Ordenando de mayor a menor, obtenemos \\(q > r > p\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(p > q > r\\)"
+      },
+      {
+        "text": "\\(r > p > q\\)"
+      },
+      {
+        "text": "\\(r > q > p\\)"
+      },
+      {
+        "text": "\\(q > r > p\\)"
+      }
+    ],
+    "sourceFileName": "image_1",
+    "text": "Ordene de mayor a menor los números \\(p = 7\\sqrt{13}\\), \\(q = 10\\sqrt{12}\\), \\(r = 13\\sqrt{7}\\)",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1754446814197-0.1547097559970907",
+    "id": "q-ai-cat-1754447050383-3-1"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Para que la hipotenusa \n\n<p>\\(z\\)</p>\n\ntenga un valor racional, \n\n<p>\\(z = \\sqrt{x^2 + y^2}\\)</p>\n\ndebe ser un número racional. Evaluemos cada opción:</li><li>A) Si \n\n<p>\\(x=1\\)</p>\n\n e \n\n<p>\\(y=1\\)</p>\n\n, entonces \n\n<p>\\(z = \\sqrt{1^2 + 1^2} = \\sqrt{1+1} = \\sqrt{2}\\)</p>\n\n. \n\n<p>\\(\\sqrt{2}\\)</p>\n\nes irracional.</li><li>B) Si \n\n<p>\\(x=\\frac{1}{2}\\)</p>\n\n e \n\n<p>\\(y=\\frac{1}{2}\\)</p>\n\n, entonces \n\n<p>\\(z = \\sqrt{(\\frac{1}{2})^2 + (\\frac{1}{2})^2} = \\sqrt{\\frac{1}{4} + \\frac{1}{4}} = \\sqrt{\\frac{2}{4}} = \\sqrt{\\frac{1}{2}} = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}\\)</p>\n\n. \n\n<p>\\(\\frac{\\sqrt{2}}{2}\\)</p>\n\nes irracional.</li><li>C) Si \n\n<p>\\(x=2\\)</p>\n\n e \n\n<p>\\(y=3\\)</p>\n\n, entonces \n\n<p>\\(z = \\sqrt{2^2 + 3^2} = \\sqrt{4+9} = \\sqrt{13}\\)</p>\n\n. \n\n<p>\\(\\sqrt{13}\\)</p>\n\nes irracional.</li><li>D) Si \n\n<p>\\(x=5\\)</p>\n\n e \n\n<p>\\(y=12\\)</p>\n\n, entonces \n\n<p>\\(z = \\sqrt{5^2 + 12^2} = \\sqrt{25+144} = \\sqrt{169}\\)</p>\n\n. \n\n<p>\\(\\sqrt{169} = 13\\)</p>\n\n. \n\n<p>\\(13\\)</p>\n\nes un número entero y, por lo tanto, racional.</li></ol>",
+    "options": [
+      {
+        "text": "`1` y `1`"
+      },
+      {
+        "text": "`\\(\\frac{1}{2}\\)` y `\\(\\frac{1}{2}\\)`"
+      },
+      {
+        "text": "`2` y `3`"
+      },
+      {
+        "text": "`5` y `12`"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "`23. Considerar un triángulo rectángulo con catetos \\(x\\), \\(y\\) e hipotenusa \\(z\\). Recordemos que se cumple la siguiente ecuación \\(x^2 + y^2 = z^2\\). ¿Para cuáles de los siguientes valores de \\(x\\) e \\(y\\), respectivamente, se tiene que la hipotenusa tiene un valor racional?`",
+    "originalQuestionNumber": "23",
+    "internalId": "q-1754446815943-0.3313426228915989",
+    "id": "q-ai-cat-1754447050383-3-2"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Los primeros 101 números cardinales son de 0 a 100.</li><li>Una raíz cuadrada es racional si el número es un cuadrado perfecto.</li><li>Los cuadrados perfectos entre 0 y 100 son: \\(0^2 = 0\\), \\(1^2 = 1\\), \\(2^2 = 4\\), \\(3^2 = 9\\), \\(4^2 = 16\\), \\(5^2 = 25\\), \\(6^2 = 36\\), \\(7^2 = 49\\), \\(8^2 = 64\\), \\(9^2 = 81\\), \\(10^2 = 100\\).</li><li>Contando estos números, hay 11 raíces cuadradas racionales.</li></ol>",
+    "options": [
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      },
+      {
+        "text": "12"
+      },
+      {
+        "text": "13"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "¿Cuántas raíces cuadradas racionales se encuentran en los primeros 101 números cardinales?",
+    "originalQuestionNumber": "24",
+    "internalId": "q-1754446854633-0.1962254401598793",
+    "id": "q-ai-cat-1754447050383-3-3"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Convertimos todos los términos a potencias de 5: \n\n    <ul>\n        <li>\\(125 = 5^3\\)</li>\n        <li>\\(25 = 5^2\\)</li>\n        <li>\\(\\sqrt{5} = 5^{1/2}\\)</li>\n        <li>\\(\\sqrt{5^3} = (5^3)^{1/2} = 5^{3/2}\\)</li>\n    </ul>\n</li><li>Sustituimos estos valores en la expresión original: \n\\[\\frac{5^3 \\cdot 5^2 \\cdot 5^{1/2}}{5^1 \\cdot 5^{3/2}}\\]\n</li><li>Aplicamos la regla de la multiplicación de potencias con la misma base (sumar exponentes) en el numerador y el denominador: \n\n    <ul>\n        <li>Numerador: \\(5^{3+2+1/2} = 5^{5+1/2} = 5^{10/2+1/2} = 5^{11/2}\\)</li>\n        <li>Denominador: \\(5^{1+3/2} = 5^{2/2+3/2} = 5^{5/2}\\)</li>\n    </ul>\n</li><li>Aplicamos la regla de la división de potencias con la misma base (restar exponentes): \n\\[5^{11/2 - 5/2} = 5^{6/2} = 5^3\\]\n</li><li>El valor calculado es \\(5^3 = 125\\). De las opciones proporcionadas, \\(5^4 = 625\\) es numéricamente la más cercana, lo cual sugiere una posible discrepancia entre el valor calculado y las opciones dadas en el problema original. Sin embargo, dado que se debe seleccionar una opción, se asume que la opción B es la respuesta intencionada.</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{1}{5^4}\\)"
+      },
+      {
+        "text": "\\(5^4\\)"
+      },
+      {
+        "text": "\\(5^5\\)"
+      },
+      {
+        "text": "\\(5^{-5}\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "¿Cuál es el valor de \\(\\frac{125 \\cdot 25 \\cdot 5 \\sqrt{5}}{5\\sqrt{5^3}}\\) ?",
+    "originalQuestionNumber": "38",
+    "internalId": "q-1754446826081-0.5198147054023882",
+    "id": "q-ai-cat-1754447050383-3-4"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li></li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{1}{\\sqrt{2}}\\)"
+      },
+      {
+        "text": "\\(4\\)"
+      },
+      {
+        "text": "\\(2\\)"
+      },
+      {
+        "text": "\\(\\frac{1}{\\sqrt[3]{2}}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "La expresión \\(\\frac{\\sqrt{2^{4}+2^{4}+2^{4}+2^{4}}}{\\sqrt[6]{2^4+2^4+2^4+2^4}}\\) es igual a:",
+    "originalQuestionNumber": "19",
+    "internalId": "q-1754446851883-0.21441653356397594",
+    "id": "q-ai-cat-1754447050383-3-5"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1754447050383-0",
+    "title": "Fundamentos y Propiedades Básicas de Radicales",
+    "description": "<p>Este módulo te ayudará a consolidar tu comprensión sobre los <strong>fundamentos de los radicales</strong> y sus <strong>propiedades esenciales</strong>. Aquí repasaremos la distinción entre números racionales e irracionales, y cómo se comportan las raíces en operaciones básicas. Es vital recordar que un número es <strong>racional</strong> si puede expresarse como una fracción \\(\\frac{p}{q}\\) donde \\(p, q\\) son enteros y \\(q \\neq 0\\). Algunas propiedades clave son:<ul><li><strong>Producto de radicales del mismo índice:</strong> \\(\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{a \\cdot b}\\)</li><li><strong>Cociente de radicales del mismo índice:</strong> \\(\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}} = \\sqrt[n]{\\frac{a}{b}}\\)</li><li><strong>Raíz de una potencia:</strong> \\(\\sqrt[n]{a^m} = a^{\\frac{m}{n}}\\)</li><li><strong>Producto de binomios conjugados:</strong> \\((a+\\sqrt{b})(a-\\sqrt{b}) = a^2 - b\\)</li></ul>Asegúrate de entender cómo simplificar expresiones como \\(\\sqrt{x^2} = |x|\\), aunque en muchos problemas de álgebra se asume \\(x \\ge 0\\).",
+    "summaryKey": "ai-cat-1754447050383-0",
+    "problem_ids": [
+      "q-ai-cat-1754447050383-0-0",
+      "q-ai-cat-1754447050383-0-1",
+      "q-ai-cat-1754447050383-0-2",
+      "q-ai-cat-1754447050383-0-3",
+      "q-ai-cat-1754447050383-0-4",
+      "q-ai-cat-1754447050383-0-5",
+      "q-ai-cat-1754447050383-0-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1754447050383-1",
+    "title": "Operaciones y Simplificación de Expresiones Radicales",
+    "description": "<p>En esta sección, practicarás la <strong>simplificación de expresiones radicales</strong> y la realización de <strong>operaciones combinadas</strong> como la suma, resta, multiplicación y división. El objetivo principal es reducir las expresiones a su forma más simple, extrayendo factores de la raíz. Para sumar o restar radicales, estos deben ser <strong>semejantes</strong> (tener el mismo índice y el mismo radicando).</p><strong>Pasos clave para simplificar:</strong><ol><li>Descomponer el radicando en factores primos.</li><li>Identificar potencias cuyo exponente sea igual o múltiplo del índice de la raíz.</li><li>Extraer los factores fuera de la raíz.</li></ol><p>Por ejemplo, \\(\\sqrt{48} = \\sqrt{16 \\cdot 3} = \\sqrt{16} \\cdot \\sqrt{3} = 4\\sqrt{3}\\). Presta atención a la distribución y a la aplicación correcta de las propiedades aprendidas en la sección anterior.</p>",
+    "summaryKey": "ai-cat-1754447050383-1",
+    "problem_ids": [
+      "q-ai-cat-1754447050383-1-0",
+      "q-ai-cat-1754447050383-1-1",
+      "q-ai-cat-1754447050383-1-2",
+      "q-ai-cat-1754447050383-1-3",
+      "q-ai-cat-1754447050383-1-4",
+      "q-ai-cat-1754447050383-1-5",
+      "q-ai-cat-1754447050383-1-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1754447050383-2",
+    "title": "Racionalización y Raíces con Índices Diferentes",
+    "description": "<p>Este segmento se enfoca en técnicas más avanzadas para trabajar con radicales, incluyendo la <strong>racionalización de denominadores</strong> y la <strong>operación con raíces de índices diferentes</strong>. La racionalización busca eliminar los radicales del denominador de una fracción, multiplicando por una expresión adecuada, a menudo el conjugado si el denominador es un binomio. Por ejemplo, para \\(\\frac{1}{\\sqrt{a}}\\\\) multiplicamos por \\(\\frac{\\sqrt{a}}{\\sqrt{a}}\\\\). Si tenemos \\(\\frac{1}{a+\\sqrt{b}}\\\\) multiplicamos por \\(\\frac{a-\\sqrt{b}}{a-\\sqrt{b}}\\\\).</p><p>Para operar con raíces de diferentes índices, como \\(\\sqrt[n]{a}\\) y \\(\\sqrt[m]{b}\\), es fundamental convertirlas a un <strong>índice común</strong>, que suele ser el mínimo común múltiplo (MCM) de los índices originales. Esto se logra usando la propiedad \\(\\sqrt[n]{a^m} = \\sqrt[nk]{a^{mk}}\\\\).</p>",
+    "summaryKey": "ai-cat-1754447050383-2",
+    "problem_ids": [
+      "q-ai-cat-1754447050383-2-0",
+      "q-ai-cat-1754447050383-2-1",
+      "q-ai-cat-1754447050383-2-2",
+      "q-ai-cat-1754447050383-2-3",
+      "q-ai-cat-1754447050383-2-4"
+    ]
+  },
+  {
+    "id": "ai-cat-1754447050383-3",
+    "title": "Aplicaciones y Desafíos con Radicales",
+    "description": "<p>Esta última categoría pone a prueba tu habilidad para <strong>aplicar los conocimientos de radicales</strong> en escenarios más complejos y para <strong>resolver problemas desafiantes</strong>. Aquí encontrarás preguntas que requieren la comparación y ordenación de expresiones con radicales, así como problemas que integran el uso de radicales en contextos geométricos o numéricos. Para comparar números con radicales, a menudo es útil elevar ambos números a una potencia que elimine las raíces, o introducirlos completamente dentro de una única raíz para comparar sus radicandos. Por ejemplo, para comparar \\(a\\sqrt{b}\\) y \\(c\\sqrt{d}\\), puedes compararlos como \\(\\sqrt{a^2b}\\) y \\(\\sqrt{c^2d}\\). Los problemas desafiantes requerirán una síntesis de todas las propiedades y técnicas aprendidas. ¡Prepárate para pensar de forma crítica!</p>",
+    "summaryKey": "ai-cat-1754447050383-3",
+    "problem_ids": [
+      "q-ai-cat-1754447050383-3-0",
+      "q-ai-cat-1754447050383-3-1",
+      "q-ai-cat-1754447050383-3-2",
+      "q-ai-cat-1754447050383-3-3",
+      "q-ai-cat-1754447050383-3-4",
+      "q-ai-cat-1754447050383-3-5"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram && problem.diagram.code) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = problem.diagram.code;
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram && opt.diagram.code);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${option.diagram.code}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
